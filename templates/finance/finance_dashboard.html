@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+
+{% block title %}আর্থিক ড্যাশবোর্ড - MMPI ম্যানেজমেন্ট সিস্টেম{% endblock %}
+
+{% block content %}
+<h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">আর্থিক ড্যাশবোর্ড</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <div class="card text-center">
+        <h3 class="text-xl font-semibold text-gray-700">মোট ফি সংগ্রহ</h3>
+        <p class="text-5xl font-bold text-green-600 mt-4">{{ total_fees_collected|floatformat:2 }} টাকা</p>
+    </div>
+    <div class="card text-center">
+        <h3 class="text-xl font-semibold text-gray-700">মোট খরচ</h3>
+        <p class="text-5xl font-bold text-red-600 mt-4">{{ total_expenses|floatformat:2 }} টাকা</p>
+    </div>
+    <div class="card text-center">
+        <h3 class="text-xl font-semibold text-gray-700">মোট বেতন পরিশোধ</h3>
+        <p class="text-5xl font-bold text-orange-600 mt-4">{{ total_salaries_paid|floatformat:2 }} টাকা</p>
+    </div>
+    <div class="lg:col-span-3 card text-center">
+        <h3 class="text-xl font-semibold text-gray-700">নেট ব্যালেন্স</h3>
+        <p class="text-5xl font-bold {% if net_balance >= 0 %}text-blue-600{% else %}text-red-600{% endif %} mt-4">{{ net_balance|floatformat:2 }} টাকা</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">ফি ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="{% url 'feetype_list' %}" class="text-blue-600 hover:underline">ফি-এর প্রকারভেদ</a></li>
+            <li><a href="{% url 'studentfee_list' %}" class="text-blue-600 hover:underline">শিক্ষার্থী ফি</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">খরচ ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="{% url 'expensetype_list' %}" class="text-blue-600 hover:underline">খরচের প্রকারভেদ</a></li>
+            <li><a href="{% url 'expense_list' %}" class="text-blue-600 hover:underline">খরচের তালিকা</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">বেতন ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="{% url 'salarypayment_list' %}" class="text-blue-600 hover:underline">বেতন পরিশোধের তালিকা</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">আর্থিক রিপোর্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="#" class="text-blue-600 hover:underline">আয়-ব্যয়ের রিপোর্ট (ভবিষ্যৎ ফিচার)</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">ফি বকেয়া রিপোর্ট (ভবিষ্যৎ ফিচার)</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% comment %}
+    নিচের টেমপ্লেটগুলো প্রতিটি মডেলের তালিকা, ফর্ম এবং ডিলিট নিশ্চিতকরণের জন্য।
+    এগুলো finance/templates/finance/ ফোল্ডারে তৈরি করতে হবে।
+    নামকরণ: <model_name>_list.html, <model_name>_form.html, <model_name>_confirm_delete.html
+{% endcomment %}

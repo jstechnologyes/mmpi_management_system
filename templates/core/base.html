@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MMPI ম্যানেজমেন্ট সিস্টেম{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1rem;
+        }
+        .messages li {
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+        .messages .success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .messages .error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .messages .info {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+        }
+        input[type="text"], input[type="email"], input[type="password"], select, textarea, input[type="number"], input[type="date"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, select:focus, textarea:focus, input[type="number"]:focus, input[type="date"]:focus {
+            border-color: #3b82f6;
+            outline: 0;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <nav class="bg-blue-600 p-4 text-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{% url 'admin_dashboard' %}" class="text-2xl font-bold">MMPI ম্যানেজমেন্ট</a>
+            <div class="flex items-center">
+                {% if user.is_authenticated %}
+                    <span class="mr-4">স্বাগতম, {{ user.first_name }}!</span>
+                    {% if user.user_type == '1' %}
+                        <a href="{% url 'academic_dashboard' %}" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-md mr-2">অ্যাডমিন ড্যাশবোর্ড</a>
+                        <a href="{% url 'finance_dashboard' %}" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-md mr-2">আর্থিক ড্যাশবোর্ড</a>
+                    {% elif user.user_type == '2' %}
+                        <a href="{% url 'teacher_dashboard' %}" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-md mr-2">শিক্ষক ড্যাশবোর্ড</a>
+                    {% elif user.user_type == '3' %}
+                        <a href="{% url 'student_dashboard' %}" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-md mr-2">শিক্ষার্থী ড্যাশবোর্ড</a>
+                    {% endif %}
+                    <a href="{% url 'logout' %}" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-md">লগআউট</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-md">লগইন</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-6 flex-grow">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="bg-gray-800 text-white p-4 text-center mt-auto">
+        <div class="container mx-auto">
+            &copy; 2025 মণিরামপুর মডেল পলিটেকনিক ইনস্টিটিউট ম্যানেজমেন্ট সিস্টেম। সর্বস্বত্ব সংরক্ষিত।
+        </div>
+    </footer>
+</body>
+</html>

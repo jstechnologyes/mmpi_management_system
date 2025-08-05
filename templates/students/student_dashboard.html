@@ -1,0 +1,70 @@
+{% extends 'core/base.html' %}
+
+{% block title %}শিক্ষার্থী ড্যাশবোর্ড - MMPI ম্যানেজমেন্ট সিস্টেম{% endblock %}
+
+{% block content %}
+<h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">শিক্ষার্থী ড্যাশবোর্ড</h1>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- শিক্ষার্থীর প্রোফাইল কার্ড -->
+    <div class="lg:col-span-1 card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">আমার প্রোফাইল</h2>
+        {% if student %}
+            <div class="flex flex-col items-center">
+                {% if student.user.profile_photo %}
+                    <img src="{{ student.user.profile_photo.url }}" alt="Profile Photo" class="w-24 h-24 rounded-full object-cover mb-4">
+                {% else %}
+                    <div class="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-5xl font-bold mb-4">
+                        {{ student.user.first_name|first|upper }}
+                    </div>
+                {% endif %}
+                <p class="text-xl font-semibold text-gray-900">{{ student.user.get_full_name }}</p>
+                <p class="text-gray-600">আইডি: {{ student.student_id }}</p>
+                <p class="text-gray-600">ডিপার্টমেন্ট: {{ student.department }}</p>
+                <p class="text-gray-600">সেশন: {{ student.session }}</p>
+                <p class="text-gray-600">ইমেইল: {{ student.user.email }}</p>
+                <p class="text-gray-600">ফোন: {{ student.phone_number|default:"N/A" }}</p>
+                <p class="text-gray-600">ঠিকানা: {{ student.address|default:"N/A" }}</p>
+            </div>
+            <div class="mt-6 text-center">
+                <a href="#" class="text-blue-600 hover:underline">প্রোফাইল এডিট করুন</a>
+            </div>
+        {% else %}
+            <p class="text-gray-600 text-center">আপনার প্রোফাইল তথ্য এখনো যোগ করা হয়নি।</p>
+        {% endif %}
+    </div>
+
+    <!-- একাডেমিক তথ্য ও অন্যান্য কার্ড -->
+    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">একাডেমিক তথ্য</h2>
+            <ul class="space-y-2">
+                <li><a href="#" class="text-blue-600 hover:underline">আমার কোর্স</a></li>
+                <li><a href="#" class="text-blue-600 hover:underline">ক্লাস রুটিন</a></li>
+                <li><a href="#" class="text-blue-600 hover:underline">পরীক্ষার রুটিন</a></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">ফলাফল ও উপস্থিতি</h2>
+            <ul class="space-y-2">
+                <li><a href="#" class="text-blue-600 hover:underline">আমার ফলাফল</a></li>
+                <li><a href="#" class="text-blue-600 hover:underline">উপস্থিতির রেকর্ড</a></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">আর্থিক তথ্য</h2>
+            <ul class="space-y-2">
+                <li><a href="#" class="text-blue-600 hover:underline">ফি-এর স্টেটাস</a></li>
+                <li><a href="#" class="text-blue-600 hover:underline">পেমেন্ট হিস্টোরি</a></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">নোটিফিকেশন</h2>
+            <ul class="space-y-2">
+                <li><a href="#" class="text-blue-600 hover:underline">সকল নোটিফিকেশন</a></li>
+                <li><a href="#" class="text-blue-600 hover:underline">গুরুত্বপূর্ণ ঘোষণা</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

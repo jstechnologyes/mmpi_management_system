@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+
+{% block title %}অ্যাডমিন ড্যাশবোর্ড - MMPI ম্যানেজমেন্ট সিস্টেম{% endblock %}
+
+{% block content %}
+<h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">অ্যাডমিন ড্যাশবোর্ড</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <div class="card text-center">
+        <h3 class="text-xl font-semibold text-gray-700">মোট ইউজার</h3>
+        <p class="text-5xl font-bold text-blue-600 mt-4">{{ total_users }}</p>
+    </div>
+    <div class="card text-center">
+        <h3 class="text-xl font-semibold text-gray-700">মোট শিক্ষার্থী</h3>
+        <p class="text-5xl font-bold text-green-600 mt-4">{{ total_students }}</p>
+    </div>
+    <div class="card text-center">
+        <h3 class="text-xl font-semibold text-gray-700">মোট শিক্ষক</h3>
+        <p class="text-5xl font-bold text-purple-600 mt-4">{{ total_teachers }}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">ইউজার ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="{% url 'user_list' %}" class="text-blue-600 hover:underline">সকল ইউজার দেখুন</a></li>
+            <li><a href="{% url 'add_user' %}" class="text-blue-600 hover:underline">নতুন ইউজার যোগ করুন</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">একাডেমিক ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="{% url 'academic_dashboard' %}" class="text-blue-600 hover:underline">একাডেমিক ড্যাশবোর্ড</a></li>
+            <li><a href="{% url 'department_list' %}" class="text-blue-600 hover:underline">ডিপার্টমেন্ট ম্যানেজমেন্ট</a></li>
+            <li><a href="{% url 'course_list' %}" class="text-blue-600 hover:underline">কোর্স/প্রোগ্রাম ম্যানেজমেন্ট</a></li>
+            <li><a href="{% url 'subject_list' %}" class="text-blue-600 hover:underline">সাবজেক্ট ম্যানেজমেন্ট</a></li>
+            <li><a href="{% url 'semester_list' %}" class="text-blue-600 hover:underline">সেমিস্টার ম্যানেজমেন্ট</a></li>
+            <li><a href="{% url 'classroutine_list' %}" class="text-blue-600 hover:underline">ক্লাস শিডিউল/রুটিন</a></li>
+            <li><a href="{% url 'subject_list' %}" class="text-blue-600 hover:underline">শিক্ষক অ্যাসাইনমেন্ট</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">শিক্ষার্থী ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="#" class="text-blue-600 hover:underline">ভর্তি প্রক্রিয়া</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">শিক্ষার্থীর প্রোফাইল</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">শিক্ষার্থী তালিকা</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">প্রমোশন/ডি-প্রমোশন</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">শিক্ষক ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="#" class="text-blue-600 hover:underline">শিক্ষক প্রোফাইল</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">শিক্ষক তালিকা</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">বেতন ও ছুটির রেকর্ড</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">আর্থিক ম্যানেজমেন্ট</h2>
+        <ul class="space-y-2">
+            <li><a href="{% url 'finance_dashboard' %}" class="text-blue-600 hover:underline">আর্থিক ড্যাশবোর্ড</a></li>
+            <li><a href="{% url 'feetype_list' %}" class="text-blue-600 hover:underline">ফি-এর প্রকারভেদ</a></li>
+            <li><a href="{% url 'studentfee_list' %}" class="text-blue-600 hover:underline">শিক্ষার্থী ফি</a></li>
+            <li><a href="{% url 'expensetype_list' %}" class="text-blue-600 hover:underline">খরচের প্রকারভেদ</a></li>
+            <li><a href="{% url 'expense_list' %}" class="text-blue-600 hover:underline">খরচের তালিকা</a></li>
+            <li><a href="{% url 'salarypayment_list' %}" class="text-blue-600 hover:underline">বেতন পরিশোধের তালিকা</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">অন্যান্য মডিউল</h2>
+        <ul class="space-y-2">
+            <li><a href="#" class="text-blue-600 hover:underline">উপস্থিতি ম্যানেজমেন্ট</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">পরীক্ষা ও ফলাফল ম্যানেজমেন্ট</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">রিপোর্ট ও অ্যানালিটিকস</a></li>
+            <li><a href="#" class="text-blue-600 hover:underline">সিস্টেম সেটিংস</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
